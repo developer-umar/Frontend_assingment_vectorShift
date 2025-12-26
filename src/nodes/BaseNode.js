@@ -5,6 +5,7 @@ export const BaseNode = ({
   inputs = [],
   outputs = [],
   children,
+  style={}             //added style for auto resize 
 }) => {
   return (
     <div
@@ -14,7 +15,8 @@ export const BaseNode = ({
         border: '1px solid black',
         padding: '8px',
         borderRadius: '6px',
-        background: '#fff'
+        background: '#fff',
+        ...style
       }}
     >
       {/* input nodee handles  */}
