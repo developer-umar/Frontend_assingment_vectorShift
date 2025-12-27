@@ -5,21 +5,14 @@ export const BaseNode = ({
   inputs = [],
   outputs = [],
   children,
-  style={}             //added style for auto resize 
+  style = {},
 }) => {
   return (
     <div
-      style={{
-        width: 200,
-        minHeight: 80,
-        border: '1px solid black',
-        padding: '8px',
-        borderRadius: '6px',
-        background: '#fff',
-        ...style
-      }}
+      className="base-node"
+      style={style}                         //universal or  consistent style
     >
-      {/* input nodee handles  */}
+      {/* input handless */}
       {inputs.map((input, index) => (
         <Handle
           key={input.id}
@@ -30,17 +23,13 @@ export const BaseNode = ({
         />
       ))}
 
-      {/* header  */}
-      <div style={{ fontWeight: 'bold', marginBottom: '6px' }}>
-        {title}
-      </div>
+      <div className="node-header">{title}</div>
 
-     {/* content */}
-      <div>
+      <div className="node-content">
         {children}
       </div>
 
-      {/* output handles  */}
+      {/* output handless */}
       {outputs.map((output, index) => (
         <Handle
           key={output.id}

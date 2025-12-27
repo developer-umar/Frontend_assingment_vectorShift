@@ -8,22 +8,19 @@ export const InputNode = ({ id, data }) => {
   const [type, setType] = useState(data?.inputType || 'Text');
 
   return (
-    <BaseNode
-      title="Input"
-      outputs={[{ id: `${id}-value` }]}
-    >
-      <label>
-        Name:
-        <input value={name} onChange={(e) => setName(e.target.value)} />
-      </label>
-      <br />
-      <label>
-        Type:
-        <select value={type} onChange={(e) => setType(e.target.value)}>
-          <option>Text</option>
-          <option>File</option>
-        </select>
-      </label>
-    </BaseNode>
+   <BaseNode title="Input" outputs={[{ id: `${id}-value` }]}>
+  <label>
+    Name
+    <input value={name} onChange={(e) => setName(e.target.value)} />
+  </label>
+
+  <label>
+    Type
+    <select value={type} onChange={(e) => setType(e.target.value)}>
+      <option>Text</option>
+      <option>File</option>
+    </select>
+  </label>
+</BaseNode>
   );
 };

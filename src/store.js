@@ -7,7 +7,7 @@ import {
     applyEdgeChanges,
     MarkerType,
   } from 'reactflow';
-
+  
 export const useStore = create((set, get) => ({
     nodes: [],
     edges: [],
@@ -36,10 +36,28 @@ export const useStore = create((set, get) => ({
       });
     },
     onConnect: (connection) => {
-      set({
-        edges: addEdge({...connection, type: 'smoothstep', animated: true, markerEnd: {type: MarkerType.Arrow, height: '20px', width: '20px'}}, get().edges),
-      });
-    },
+  set({
+    edges: addEdge(
+      {
+        ...connection,
+        type: 'smoothstep',
+        animated: true,
+        style: {
+          stroke: '#1d9bf0',   
+          strokeWidth: 2,
+        },
+        markerEnd: {
+          type: MarkerType.Arrow,
+          color: '#1d9bf0',
+          height: '20px',
+          width: '20px',
+        },
+      },
+      get().edges
+    ),
+  });
+},
+
     updateNodeField: (nodeId, fieldName, fieldValue) => {
       set({
         nodes: get().nodes.map((node) => {

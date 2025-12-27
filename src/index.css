@@ -1,13 +1,171 @@
+/* ---------- App Background ---------- */
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-family: Inter, system-ui, sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ---------- Base Node (Clear Card) ---------- */
+.base-node {
+  width: 200px;
+  min-height: 90px;
+  background: #111827;
+  border-radius: 10px;
+
+  /* clearer border */
+  border: 1px solid #374151;
+
+  padding: 12px;
+  font-size: 12px;
+
+  /* stronger separation from background */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04),
+    0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Node Header ---------- */
+.node-header {
+  font-weight: 600;
+  font-size: 13px;
+  color: #f9fafb;          /* brighter text */
+  margin-bottom: 10px;
+}
+
+/* ---------- Node Content ---------- */
+.node-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Labels ---------- */
+.node-content label {
+  font-size: 11px;
+  color: #cbd5f5;          /* clearer labels */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ---------- Inputs / Select / Textarea ---------- */
+.node-content input,
+.node-content select,
+.node-content textarea {
+  background: #020617;
+  border: 1px solid #374151;
+  color: #f9fafb;          /* sharper input text */
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  outline: none;
+}
+
+.node-content textarea {
+  resize: none;
+  min-height: 36px;
+}
+
+/* Focus (Twitter blue accent) */
+.node-content input:focus,
+.node-content select:focus,
+.node-content textarea:focus {
+  border-color: #1d9bf0;
+  box-shadow: 0 0 0 1px #1d9bf0;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  background: #0b1220;              /* lighter than canvas */
+  border-bottom: 1px solid #374151;
+  padding: 14px 16px;
+
+  /* clear separation */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+
+  color: #e5e7eb;                   /* readable text */
+}
+
+
+/* ---------- Draggable Nodes (Toolbar Items) ---------- */
+.customInput,
+.llm,
+.customOutput,
+.text {
+  background: #111827;
+  color: #f9fafb;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition:  0.15s ease, border-color 0.15s ease;
+}
+
+.customInput:hover,
+.llm:hover,
+.customOutput:hover,
+.text:hover {
+  background: #0f172a;
+  border-color: #1d9bf0;
+}
+
+/* ---------- ReactFlow Canvas ---------- */
+.react-flow {
+  background: #0f172a;
+}
+
+/* ---------- ReactFlow Controls ---------- */
+.react-flow__controls button {
+  background: #787f8b;
+  border: 1px solid #374151;
+  color: #f9fafb;
+}
+
+
+/* 
+ */
+
+ /* ---------- Submit Button Wrapper ---------- */
+.submit-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border-top: 1px solid #374151;
+  background: #0b1220; /* toolbar family */
+}
+
+/* ---------- Submit Button ---------- */
+.submit-button {
+  background: #1d9bf0;          /* Twitter blue */
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Hover – subtle, professional */
+.submit-button:hover {
+  background: #1a8cd8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(29, 155, 240, 0.4);
+}
+
+/* Active – click feedback */
+.submit-button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(29, 155, 240, 0.3);
+}
+
+/* Disabled (future-proof) */
+.submit-button:disabled {
+  background: #475569;
+  cursor: not-allowed;
+  box-shadow: none;
 }

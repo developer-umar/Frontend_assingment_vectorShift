@@ -30,13 +30,14 @@ export const TextNode = ({ id, data }) => {
   return (
     <BaseNode
       title="Text"
-      inputs={variables.map(v => ({ id: `${id}-${v}` }))}
+      inputs={variables.map(v => ({ id: `${id}-${v}` }))}   //mapping the vraibles with the actual values  
       outputs={[{ id: `${id}-output` }]}
       style={{ width, minHeight: height }}
     >
       <label style={{ fontSize: '12px', fontWeight: 'bold' }}>
         Text:
       </label>
+
 
       <textarea
         ref={textareaRef}
